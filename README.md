@@ -41,3 +41,13 @@ Ví dụ trong PowerShell:
 ```powershell
 $env:ADMIN_PASSWORD = "mat-khau-quan-tri"
 python -m streamlit run app.py
+```
+
+## 5. Kiểm thử
+
+Cài `pytest` nếu môi trường chưa có, sau đó chạy từ thư mục dự án:
+
+```powershell
+python -m pip install pytest
+python -m pytest -q tests/test_app.py
+```

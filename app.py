@@ -185,11 +185,18 @@ def load_data() -> pd.DataFrame:
 
     try:
         with DATA_FILE.open("r", encoding="utf-8-sig", newline="") as source:
-            headers = next(csv.reader(source, strict=True), None)
+            reader = csv.reader(source, strict=True)
+            headers = next(reader, None)
             if not headers:
                 return pd.DataFrame(columns=DATA_COLUMNS)
             if len(headers) != len(set(headers)):
                 raise ValueError("Tệp CSV có tên cột bị trùng lặp.")
+            for row_number, row in enumerate(reader, start=2):
+                if len(row) != len(headers):
+                    raise ValueError(
+                        f"Tệp CSV không hợp lệ tại dòng {row_number}: "
+                        f"có {len(row)} cột, mong đợi {len(headers)}."
+                    )
             source.seek(0)
             data = pd.read_csv(
                 source,
